@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autobazar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Autobazar</h1>
+
+        <div class="form-section">
+            <h2>Přidat nové auto</h2>
+            <p>Pole označené * jsou povinné</p>
+            <form id="car-form">
+                <div class="form-group">
+                    <label for="brand">Značka *</label>
+                    <input type="text" id="brand" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="model">Model *</label>
+                    <input type="text" id="model" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="year">Rok výroby *</label>
+                        <input type="number" id="year" min="1980" max="2025" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">Cena (Kč) *</label>
+                        <input type="number" id="price" min="0" step="0.01" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fuel">Palivo (nepovinné)</label>
+                        <select id="fuel">
+                            <option value="">Neuvedeno</option>
+                            <option value="benzín">Benzín</option>
+                            <option value="nafta">Nafta</option>
+                            <option value="elektro">Elektro</option>
+                            <option value="hybrid">Hybrid</option>
+                            <option value="LPG">LPG</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mileage">Nájezd (km)</label>
+                        <input type="number" id="mileage" min="0">
+                    </div>
+                </div>
+
+                <button type="submit">Přidat auto</button>
+
+                <div id="error-message" class="error-message"></div>
+            </form>
+        </div>
+
+        <div class="list-section">
+            <h2>Seznam aut</h2>
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label for="fuel-filter">Filtrovat podle paliva:</label>
+                    <select id="fuel-filter">
+                        <option value="">Všechna paliva</option>
+                        <option value="benzín">Benzín</option>
+                        <option value="nafta">Nafta</option>
+                        <option value="elektro">Elektro</option>
+                        <option value="hybrid">Hybrid</option>
+                        <option value="LPG">LPG</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="sort-by">Řadit podle ceny:</label>
+                    <select id="sort-by">
+                        <option value="none">Bez řazení</option>
+                        <option value="price-asc">Od nejlevnější</option>
+                        <option value="price-desc">Od nejdražší</option>
+                    </select>
+                </div>
+            </div>
+            <div id="car-list"></div>
+        </div>
+
+        <div class="summary" id="summary">
+            Počet aut: 0 | Průměrná cena: 0 Kč
+        </div>
+    </div>
+
+    <script src="Car.js"></script>
+    <script src="CarDealership.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
